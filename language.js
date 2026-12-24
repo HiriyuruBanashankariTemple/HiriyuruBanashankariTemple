@@ -108,21 +108,6 @@
       kn: "ವಿಶೇಷ ಪೂಜೆಗಳು, ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು ಮತ್ತು ಸಮುದಾಯ ಕಾರ್ಯಕ್ರಮಗಳ ಪ್ರಕಟಣೆಗಳನ್ನು ಇಲ್ಲಿ ವೀಕ್ಷಿಸಿ.",
       en: "View announcements about special poojas, annual festivals and community events here."
     },
-    ".event-card:nth-child(1) .event-tag": { kn: "ಪ್ರಕಟಣೆ", en: "Announcement" },
-    ".event-card:nth-child(1) h3": { kn: "ಮುಂದಿನ ಧಾರ್ಮಿಕ ಕಾರ್ಯಕ್ರಮ", en: "Upcoming Religious Event" },
-    ".event-card:nth-child(1) p": {
-      kn: "ಕಾರ್ಯಕ್ರಮದ ಹೆಸರು, ದಿನಾಂಕ ಮತ್ತು ಸಮಯವನ್ನು ಟ್ರಸ್ಟ್ ದೃಢಪಡಿಸಿದ ನಂತರ ಇಲ್ಲಿ ಪ್ರಕಟಿಸಲಾಗುತ್ತದೆ.",
-      en: "The event name, date and time will be published here after confirmation by the Trust."
-    },
-    ".event-card:nth-child(1) .event-date": { kn: "ದಿನಾಂಕ ಮತ್ತು ಸಮಯ ಶೀಘ್ರದಲ್ಲೇ", en: "Date and time to be announced" },
-    ".event-card:nth-child(2) .event-tag": { kn: "ಪೂಜೆ", en: "Pooja" },
-    ".event-card:nth-child(2) h3": { kn: "ವಿಶೇಷ ಪೂಜೆಗಳು", en: "Special Poojas" },
-    ".event-card:nth-child(2) p": { kn: "ವಿಶೇಷ ಪೂಜೆಗಳ ಮಾಹಿತಿ ಮತ್ತು ಭಾಗವಹಿಸುವ ವಿಧಾನವನ್ನು ಇಲ್ಲಿ ನೀಡಲಾಗುತ್ತದೆ.", en: "Information about special poojas and how to participate will be provided here." },
-    ".event-card:nth-child(2) .event-date": { kn: "ವಿವರಗಳು ಶೀಘ್ರದಲ್ಲೇ", en: "Details coming soon" },
-    ".event-card:nth-child(3) .event-tag": { kn: "ಉತ್ಸವ", en: "Festival" },
-    ".event-card:nth-child(3) h3": { kn: "ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು", en: "Annual Festivals" },
-    ".event-card:nth-child(3) p": { kn: "ದೇವಸ್ಥಾನದ ಉತ್ಸವಗಳು ಮತ್ತು ಆಚರಣೆಗಳ ವೇಳಾಪಟ್ಟಿಯನ್ನು ಇಲ್ಲಿ ಪ್ರಕಟಿಸಲಾಗುತ್ತದೆ.", en: "The schedule of temple festivals and celebrations will be published here." },
-    ".event-card:nth-child(3) .event-date": { kn: "ವಿವರಗಳು ಶೀಘ್ರದಲ್ಲೇ", en: "Details coming soon" },
 
     ".sevas .section-heading .eyebrow": { kn: "ಭಕ್ತಿಪೂರ್ವಕ ಸೇವೆ", en: "Devotional Services" },
     ".sevas .section-heading h2": { kn: "ಪೂಜೆ ಮತ್ತು ಸೇವೆಗಳು", en: "Pooja and Services" },
@@ -197,6 +182,7 @@
       );
     }
     try { localStorage.setItem("templeSiteLanguage", lang); } catch (error) {}
+    window.dispatchEvent(new CustomEvent("templeLanguageChange", { detail: { lang } }));
   }
 
   document.addEventListener("DOMContentLoaded", () => {
