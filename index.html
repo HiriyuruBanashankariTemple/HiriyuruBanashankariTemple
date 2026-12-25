@@ -202,6 +202,50 @@
       </div>
     </section>
 
+<section class="section donation-section" id="donate">
+      <div class="section-heading">
+        <span class="eyebrow" data-kn="ಅಮ್ಮನವರ ಸೇವೆಗೆ ನಿಮ್ಮ ಕಾಣಿಕೆ" data-en="Support the Temple">ಅಮ್ಮನವರ ಸೇವೆಗೆ ನಿಮ್ಮ ಕಾಣಿಕೆ</span>
+        <h2 data-kn="ದೇವಸ್ಥಾನಕ್ಕೆ ದೇಣಿಗೆ" data-en="Make a Temple Donation">ದೇವಸ್ಥಾನಕ್ಕೆ ದೇಣಿಗೆ</h2>
+        <p data-kn="ನಿಮ್ಮ ಕಾಣಿಕೆಯು ದೇವಸ್ಥಾನದ ಪೂಜೆಗಳು, ಅನ್ನದಾನ, ಧಾರ್ಮಿಕ ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಸೇವಾ ಚಟುವಟಿಕೆಗಳಿಗೆ ಸಹಕಾರಿಯಾಗುತ್ತದೆ." data-en="Your contribution supports temple poojas, Annadana, religious events and community service activities.">ನಿಮ್ಮ ಕಾಣಿಕೆಯು ದೇವಸ್ಥಾನದ ಪೂಜೆಗಳು, ಅನ್ನದಾನ, ಧಾರ್ಮಿಕ ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಸೇವಾ ಚಟುವಟಿಕೆಗಳಿಗೆ ಸಹಕಾರಿಯಾಗುತ್ತದೆ.</p>
+      </div>
+
+      <div class="donation-layout">
+        <div class="donation-copy">
+          <span class="donation-trust-name" data-kn="ಹಿರಿಯೂರು ಶ್ರೀ ಬನಶಂಕರಿ ದೇವಸ್ಥಾನದ ಟ್ರಸ್ಟ್ (ರಿ.)" data-en="Hiriyuru Shri Banashankari Temple Trust (Regd.)">ಹಿರಿಯೂರು ಶ್ರೀ ಬನಶಂಕರಿ ದೇವಸ್ಥಾನದ ಟ್ರಸ್ಟ್ (ರಿ.)</span>
+          <h3 data-kn="ಭಕ್ತಿಯಿಂದ ಸಲ್ಲಿಸುವ ಪ್ರತಿಯೊಂದು ಕಾಣಿಕೆಯೂ ಅಮೂಲ್ಯ" data-en="Every offering made with devotion matters">ಭಕ್ತಿಯಿಂದ ಸಲ್ಲಿಸುವ ಪ್ರತಿಯೊಂದು ಕಾಣಿಕೆಯೂ ಅಮೂಲ್ಯ</h3>
+          <p data-kn="ಕೆಳಗಿನ ಮೊತ್ತವನ್ನು ಆಯ್ಕೆಮಾಡಿ UPI ಆಪ್ ಮೂಲಕ ಪಾವತಿಸಿ ಅಥವಾ ಬಲಭಾಗದ Indian Bank QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ. ಪಾವತಿ ಮಾಡುವ ಮೊದಲು ಫಲಾನುಭವಿಯ ಹೆಸರು ಪರಿಶೀಲಿಸಿ." data-en="Select an amount below to pay via your UPI app, or scan the Indian Bank QR code. Please verify the beneficiary name before confirming payment.">ಕೆಳಗಿನ ಮೊತ್ತವನ್ನು ಆಯ್ಕೆಮಾಡಿ UPI ಆಪ್ ಮೂಲಕ ಪಾವತಿಸಿ ಅಥವಾ ಬಲಭಾಗದ Indian Bank QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ. ಪಾವತಿ ಮಾಡುವ ಮೊದಲು ಫಲಾನುಭವಿಯ ಹೆಸರು ಪರಿಶೀಲಿಸಿ.</p>
+
+          <div class="donation-amounts" role="group" aria-label="Donation amount">
+            <button type="button" class="donation-amount" data-amount="101">₹101</button>
+            <button type="button" class="donation-amount" data-amount="501">₹501</button>
+            <button type="button" class="donation-amount" data-amount="1001">₹1,001</button>
+            <button type="button" class="donation-amount" data-amount="2001">₹2,001</button>
+          </div>
+          <div class="donation-custom-row">
+            <input id="customDonationAmount" class="donation-custom-input" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="ಅಥವಾ ಬೇರೆ ಮೊತ್ತ (₹)" data-placeholder-kn="ಅಥವಾ ಬೇರೆ ಮೊತ್ತ (₹)" data-placeholder-en="Or custom amount (₹)">
+            <a class="btn btn-primary" id="upiPayPrimaryBtn" href="upi://pay?pa=hiriyurtempl%40indianbk&amp;pn=HIRIYUR%20SRI%20BANASHANKARI%20TEMPLE%20TRUST&amp;cu=INR" data-kn="UPI ಮೂಲಕ ಪಾವತಿಸಿ ↗" data-en="Pay via UPI App ↗">UPI ಮೂಲಕ ಪಾವತಿಸಿ ↗</a>
+          </div>
+
+          <p class="donation-status" id="donationSelectedNote" data-kn="ಪಾವತಿ ಮಾಡಿದ ನಂತರ ರಸೀದಿ ಹಾಗೂ ಅನ್ನದಾನ ಸೇವಾ ದೃಢೀಕರಣಕ್ಕಾಗಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅನ್ನು WhatsApp ಮೂಲಕ ಕಳುಹಿಸಿ." data-en="After completing your UPI payment, share the screenshot on WhatsApp for confirmation and receipt.">ಪಾವತಿ ಮಾಡಿದ ನಂತರ ರಸೀದಿ ಹಾಗೂ ಅನ್ನದಾನ ಸೇವಾ ದೃಢೀಕರಣಕ್ಕಾಗಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅನ್ನು WhatsApp ಮೂಲಕ ಕಳುಹಿಸಿ.</p>
+          <div class="rathotsava-actions">
+            <a class="btn btn-outline" id="donateWaConfirm" href="https://wa.me/917795181266" target="_blank" rel="noopener" data-kn="WhatsApp ನಲ್ಲಿ ರಸೀದಿ ಪಡೆಯಿರಿ ↗" data-en="Share Screenshot on WhatsApp ↗">WhatsApp ನಲ್ಲಿ ರಸೀದಿ ಪಡೆಯಿರಿ ↗</a>
+          </div>
+        </div>
+
+        <div class="donation-qr-card">
+          <img src="bank-donation-qr.jpg" alt="Indian Bank donation QR code for Hiriyur Shri Banashankari Temple Trust" loading="lazy">
+          <div class="donation-bank-details">
+            <strong>Indian Bank</strong>
+            <span>UPI ID: <b>hiriyurtempl@indianbk</b></span>
+            <button type="button" class="upi-copy-btn" id="copyUpiBtn" data-kn="UPI ID ಕಾಪಿ ಮಾಡಿ" data-en="Copy UPI ID">UPI ID ಕಾಪಿ ಮಾಡಿ</button>
+            <span data-kn="ಫಲಾನುಭವಿ: HIRIYUR SRI BANASHANKARI TEMPLE TRUST" data-en="Beneficiary: HIRIYUR SRI BANASHANKARI TEMPLE TRUST">ಫಲಾನುಭವಿ: HIRIYUR SRI BANASHANKARI TEMPLE TRUST</span>
+          </div>
+          <a class="btn btn-outline donation-upi-link" id="upiPayLink" href="upi://pay?pa=hiriyurtempl%40indianbk&amp;pn=HIRIYUR%20SRI%20BANASHANKARI%20TEMPLE%20TRUST&amp;cu=INR" data-kn="UPI ಆಪ್ ಮೂಲಕ ಪಾವತಿಸಿ ↗" data-en="Pay using UPI app ↗">UPI ಆಪ್ ಮೂಲಕ ಪಾವತಿಸಿ ↗</a>
+          <small data-kn="QR ಸ್ಕ್ಯಾನ್ ಮಾಡುವಾಗ ಅಥವಾ UPI ಪಾವತಿ ಮಾಡುವಾಗ ಫಲಾನುಭವಿಯ ಹೆಸರನ್ನು ಪರಿಶೀಲಿಸಿ." data-en="Please check the beneficiary name before confirming the QR or UPI payment.">QR ಸ್ಕ್ಯಾನ್ ಮಾಡುವಾಗ ಅಥವಾ UPI ಪಾವತಿ ಮಾಡುವಾಗ ಫಲಾನುಭವಿಯ ಹೆಸರನ್ನು ಪರಿಶೀಲಿಸಿ.</small>
+        </div>
+      </div>
+    </section>
+
 <section id="timings" class="timings-section">
   <div class="timings-header">
     <span class="section-badge">✦ ದೈನಂದಿನ ವೇಳಾಪಟ್ಟಿ ✦</span>
@@ -497,50 +541,6 @@
       </div>
     </section>
 
-    <section class="section donation-section" id="donate">
-      <div class="section-heading">
-        <span class="eyebrow" data-kn="ಅಮ್ಮನವರ ಸೇವೆಗೆ ನಿಮ್ಮ ಕಾಣಿಕೆ" data-en="Support the Temple">ಅಮ್ಮನವರ ಸೇವೆಗೆ ನಿಮ್ಮ ಕಾಣಿಕೆ</span>
-        <h2 data-kn="ದೇವಸ್ಥಾನಕ್ಕೆ ದೇಣಿಗೆ" data-en="Make a Temple Donation">ದೇವಸ್ಥಾನಕ್ಕೆ ದೇಣಿಗೆ</h2>
-        <p data-kn="ನಿಮ್ಮ ಕಾಣಿಕೆಯು ದೇವಸ್ಥಾನದ ಪೂಜೆಗಳು, ಅನ್ನದಾನ, ಧಾರ್ಮಿಕ ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಸೇವಾ ಚಟುವಟಿಕೆಗಳಿಗೆ ಸಹಕಾರಿಯಾಗುತ್ತದೆ." data-en="Your contribution supports temple poojas, Annadana, religious events and community service activities.">ನಿಮ್ಮ ಕಾಣಿಕೆಯು ದೇವಸ್ಥಾನದ ಪೂಜೆಗಳು, ಅನ್ನದಾನ, ಧಾರ್ಮಿಕ ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಸೇವಾ ಚಟುವಟಿಕೆಗಳಿಗೆ ಸಹಕಾರಿಯಾಗುತ್ತದೆ.</p>
-      </div>
-
-      <div class="donation-layout">
-        <div class="donation-copy">
-          <span class="donation-trust-name" data-kn="ಹಿರಿಯೂರು ಶ್ರೀ ಬನಶಂಕರಿ ದೇವಸ್ಥಾನದ ಟ್ರಸ್ಟ್ (ರಿ.)" data-en="Hiriyuru Shri Banashankari Temple Trust (Regd.)">ಹಿರಿಯೂರು ಶ್ರೀ ಬನಶಂಕರಿ ದೇವಸ್ಥಾನದ ಟ್ರಸ್ಟ್ (ರಿ.)</span>
-          <h3 data-kn="ಭಕ್ತಿಯಿಂದ ಸಲ್ಲಿಸುವ ಪ್ರತಿಯೊಂದು ಕಾಣಿಕೆಯೂ ಅಮೂಲ್ಯ" data-en="Every offering made with devotion matters">ಭಕ್ತಿಯಿಂದ ಸಲ್ಲಿಸುವ ಪ್ರತಿಯೊಂದು ಕಾಣಿಕೆಯೂ ಅಮೂಲ್ಯ</h3>
-          <p data-kn="ಕೆಳಗಿನ ಮೊತ್ತವನ್ನು ಆಯ್ಕೆಮಾಡಿ UPI ಆಪ್ ಮೂಲಕ ಪಾವತಿಸಿ ಅಥವಾ ಬಲಭಾಗದ Indian Bank QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ. ಪಾವತಿ ಮಾಡುವ ಮೊದಲು ಫಲಾನುಭವಿಯ ಹೆಸರು ಪರಿಶೀಲಿಸಿ." data-en="Select an amount below to pay via your UPI app, or scan the Indian Bank QR code. Please verify the beneficiary name before confirming payment.">ಕೆಳಗಿನ ಮೊತ್ತವನ್ನು ಆಯ್ಕೆಮಾಡಿ UPI ಆಪ್ ಮೂಲಕ ಪಾವತಿಸಿ ಅಥವಾ ಬಲಭಾಗದ Indian Bank QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ. ಪಾವತಿ ಮಾಡುವ ಮೊದಲು ಫಲಾನುಭವಿಯ ಹೆಸರು ಪರಿಶೀಲಿಸಿ.</p>
-
-          <div class="donation-amounts" role="group" aria-label="Donation amount">
-            <button type="button" class="donation-amount" data-amount="101">₹101</button>
-            <button type="button" class="donation-amount" data-amount="501">₹501</button>
-            <button type="button" class="donation-amount" data-amount="1001">₹1,001</button>
-            <button type="button" class="donation-amount" data-amount="2001">₹2,001</button>
-          </div>
-          <div class="donation-custom-row">
-            <input id="customDonationAmount" class="donation-custom-input" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="ಅಥವಾ ಬೇರೆ ಮೊತ್ತ (₹)" data-placeholder-kn="ಅಥವಾ ಬೇರೆ ಮೊತ್ತ (₹)" data-placeholder-en="Or custom amount (₹)">
-            <a class="btn btn-primary" id="upiPayPrimaryBtn" href="upi://pay?pa=hiriyurtempl%40indianbk&amp;pn=HIRIYUR%20SRI%20BANASHANKARI%20TEMPLE%20TRUST&amp;cu=INR" data-kn="UPI ಮೂಲಕ ಪಾವತಿಸಿ ↗" data-en="Pay via UPI App ↗">UPI ಮೂಲಕ ಪಾವತಿಸಿ ↗</a>
-          </div>
-
-          <p class="donation-status" id="donationSelectedNote" data-kn="ಪಾವತಿ ಮಾಡಿದ ನಂತರ ರಸೀದಿ ಹಾಗೂ ಅನ್ನದಾನ ಸೇವಾ ದೃಢೀಕರಣಕ್ಕಾಗಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅನ್ನು WhatsApp ಮೂಲಕ ಕಳುಹಿಸಿ." data-en="After completing your UPI payment, share the screenshot on WhatsApp for confirmation and receipt.">ಪಾವತಿ ಮಾಡಿದ ನಂತರ ರಸೀದಿ ಹಾಗೂ ಅನ್ನದಾನ ಸೇವಾ ದೃಢೀಕರಣಕ್ಕಾಗಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅನ್ನು WhatsApp ಮೂಲಕ ಕಳುಹಿಸಿ.</p>
-          <div class="rathotsava-actions">
-            <a class="btn btn-outline" id="donateWaConfirm" href="https://wa.me/917795181266" target="_blank" rel="noopener" data-kn="WhatsApp ನಲ್ಲಿ ರಸೀದಿ ಪಡೆಯಿರಿ ↗" data-en="Share Screenshot on WhatsApp ↗">WhatsApp ನಲ್ಲಿ ರಸೀದಿ ಪಡೆಯಿರಿ ↗</a>
-          </div>
-        </div>
-
-        <div class="donation-qr-card">
-          <img src="bank-donation-qr.jpg" alt="Indian Bank donation QR code for Hiriyur Shri Banashankari Temple Trust" loading="lazy">
-          <div class="donation-bank-details">
-            <strong>Indian Bank</strong>
-            <span>UPI ID: <b>hiriyurtempl@indianbk</b></span>
-            <button type="button" class="upi-copy-btn" id="copyUpiBtn" data-kn="UPI ID ಕಾಪಿ ಮಾಡಿ" data-en="Copy UPI ID">UPI ID ಕಾಪಿ ಮಾಡಿ</button>
-            <span data-kn="ಫಲಾನುಭವಿ: HIRIYUR SRI BANASHANKARI TEMPLE TRUST" data-en="Beneficiary: HIRIYUR SRI BANASHANKARI TEMPLE TRUST">ಫಲಾನುಭವಿ: HIRIYUR SRI BANASHANKARI TEMPLE TRUST</span>
-          </div>
-          <a class="btn btn-outline donation-upi-link" id="upiPayLink" href="upi://pay?pa=hiriyurtempl%40indianbk&amp;pn=HIRIYUR%20SRI%20BANASHANKARI%20TEMPLE%20TRUST&amp;cu=INR" data-kn="UPI ಆಪ್ ಮೂಲಕ ಪಾವತಿಸಿ ↗" data-en="Pay using UPI app ↗">UPI ಆಪ್ ಮೂಲಕ ಪಾವತಿಸಿ ↗</a>
-          <small data-kn="QR ಸ್ಕ್ಯಾನ್ ಮಾಡುವಾಗ ಅಥವಾ UPI ಪಾವತಿ ಮಾಡುವಾಗ ಫಲಾನುಭವಿಯ ಹೆಸರನ್ನು ಪರಿಶೀಲಿಸಿ." data-en="Please check the beneficiary name before confirming the QR or UPI payment.">QR ಸ್ಕ್ಯಾನ್ ಮಾಡುವಾಗ ಅಥವಾ UPI ಪಾವತಿ ಮಾಡುವಾಗ ಫಲಾನುಭವಿಯ ಹೆಸರನ್ನು ಪರಿಶೀಲಿಸಿ.</small>
-        </div>
-      </div>
-    </section>
-
     <section class="contact-band" id="contact">
       <div><span class="eyebrow">ನಿಮ್ಮನ್ನು ಸ್ವಾಗತಿಸುತ್ತೇವೆ</span><h2>ದೇವಿಯ ದರ್ಶನಕ್ಕೆ ಬನ್ನಿ</h2><p>ದರ್ಶನದ ಸಮಯವನ್ನು ಖಚಿತಪಡಿಸಲು ಅಥವಾ ದೇವಸ್ಥಾನದ ಕುರಿತು ವಿಚಾರಿಸಲು ಸಂಪರ್ಕಿಸಿ.</p></div>
       <div class="contact-actions"><a class="btn btn-light" href="tel:+919113994100" data-kn="☎ ದೇವಸ್ಥಾನ: +91 91139 94100" data-en="☎ Temple: +91 91139 94100">☎ ದೇವಸ್ಥಾನ: +91 91139 94100</a><a class="btn btn-light" href="tel:+917795181266" data-kn="☎ ಅನ್ನದಾನ: +91 77951 81266" data-en="☎ Annadana: +91 77951 81266">☎ ಅನ್ನದಾನ: +91 77951 81266</a><a class="btn btn-gold" href="https://maps.app.goo.gl/UVrm8i9Sc4i3ejgL9" target="_blank" rel="noopener">Google Maps ↗</a></div>
@@ -569,6 +569,40 @@
 </a>
 
   </footer>
+
+
+  <!-- Devotional Donation Appeal Popup (opens once per visit) -->
+  <div class="donate-modal-backdrop" id="donateModal" hidden role="dialog" aria-modal="true" aria-labelledby="donateModalTitle">
+    <div class="donate-modal-card">
+      <button type="button" class="donate-modal-close" id="donateModalClose" aria-label="Close">&times;</button>
+      <div class="donate-modal-header">
+        <span class="donate-modal-eyebrow" data-kn="॥ ಶ್ರೀ ಬನಶಂಕರಿ ಅಮ್ಮನವರ ಕೃಪೆ ॥" data-en="|| Blessings of Shri Banashankari Amma ||">॥ ಶ್ರೀ ಬನಶಂಕರಿ ಅಮ್ಮನವರ ಕೃಪೆ ॥</span>
+        <h2 id="donateModalTitle" data-kn="ಅನ್ನದಾನ ಮಹಾದಾನ — ಅಮ್ಮನವರ ಸೇವೆಯಲ್ಲಿ ಕೈಜೋಡಿಸಿ" data-en="Annadana Mahadana — Join Hands in Amma's Service">ಅನ್ನದಾನ ಮಹಾದಾನ — ಅಮ್ಮನವರ ಸೇವೆಯಲ್ಲಿ ಕೈಜೋಡಿಸಿ</h2>
+        <p data-kn="2027ರ ಬ್ರಹ್ಮರಥೋತ್ಸವಕ್ಕೆ ಆಗಮಿಸುವ ಸಾವಿರಾರು ಭಕ್ತರ ಅನ್ನದಾನ ಹಾಗೂ ದೇವಸ್ಥಾನದ ನಿತ್ಯ ಪೂಜಾ ಕೈಂಕರ್ಯಗಳಿಗೆ ನಿಮ್ಮ ಶಕ್ತ್ಯಾನುಸಾರ ಕಾಣಿಕೆ ನೀಡಿ ಶ್ರೀ ದೇವಿಯ ಕೃಪೆಗೆ ಪಾತ್ರರಾಗಿ." data-en="Contribute according to your devotion toward Maha Annadana for thousands of devotees at Brahmarathotsava 2027 and daily temple poojas, and receive Shri Devi's blessings.">2027ರ ಬ್ರಹ್ಮರಥೋತ್ಸವಕ್ಕೆ ಆಗಮಿಸುವ ಸಾವಿರಾರು ಭಕ್ತರ ಅನ್ನದಾನ ಹಾಗೂ ದೇವಸ್ಥಾನದ ನಿತ್ಯ ಪೂಜಾ ಕೈಂಕರ್ಯಗಳಿಗೆ ನಿಮ್ಮ ಶಕ್ತ್ಯಾನುಸಾರ ಕಾಣಿಕೆ ನೀಡಿ ಶ್ರೀ ದೇವಿಯ ಕೃಪೆಗೆ ಪಾತ್ರರಾಗಿ.</p>
+      </div>
+
+      <div class="donate-modal-body">
+        <div class="donate-modal-qr">
+          <img src="bank-donation-qr.jpg" alt="Indian Bank UPI QR Code for Hiriyur Shri Banashankari Temple Trust">
+          <small>UPI: <b>hiriyurtempl@indianbk</b></small>
+        </div>
+
+        <div class="donate-modal-actions-col">
+          <div class="donation-amounts donate-modal-amounts" role="group" aria-label="Quick donation amount">
+            <button type="button" class="donation-amount modal-amt" data-modal-amount="101">₹101</button>
+            <button type="button" class="donation-amount modal-amt is-active" data-modal-amount="501">₹501</button>
+            <button type="button" class="donation-amount modal-amt" data-modal-amount="1001">₹1,001</button>
+            <button type="button" class="donation-amount modal-amt" data-modal-amount="2001">₹2,001</button>
+          </div>
+          <a class="btn btn-primary donate-modal-pay" id="modalUpiPayBtn" href="upi://pay?pa=hiriyurtempl%40indianbk&amp;pn=HIRIYUR%20SRI%20BANASHANKARI%20TEMPLE%20TRUST&amp;cu=INR&amp;am=501&amp;tn=Temple%20Donation" data-kn="UPI ಮೂಲಕ ₹501 ಪಾವತಿಸಿ ↗" data-en="Pay ₹501 via UPI App ↗">UPI ಮೂಲಕ ₹501 ಪಾವತಿಸಿ ↗</a>
+          <div class="donate-modal-secondary">
+            <a class="btn btn-outline" id="modalGoDonate" href="#donate" data-kn="ಪೂರ್ಣ ವಿವರ ನೋಡಿ" data-en="View Full Details">ಪೂರ್ಣ ವಿವರ ನೋಡಿ</a>
+            <button type="button" class="donate-modal-later" id="donateModalLater" data-kn="ನಂತರ ನೋಡುತ್ತೇನೆ" data-en="Maybe Later">ನಂತರ ನೋಡುತ್ತೇನೆ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Full-screen Gallery Photo Lightbox -->
   <div class="photo-lightbox" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="Photo preview">

@@ -297,3 +297,65 @@ function getSiteLang() {
     }
   }, { passive: true });
 })();
+
+// Devotional Donation Welcome Popup (appears once per session after 1.2s)
+(function initDonationWelcomePopup() {
+  const modal = document.getElementById('donateModal');
+  const closeBtn = document.getElementById('donateModalClose');
+  const laterBtn = document.getElementById('donateModalLater');
+  const goDonate = document.getElementById('modalGoDonate');
+  const modalAmtBtns = document.querySelectorAll('.modal-amt[data-modal-amount]');
+  const modalPayBtn = document.getElementById('modalUpiPayBtn');
+  if (!modal) return;
+
+  const baseHref = 'upi://pay?pa=hiriyurtempl%40indianbk&pn=HIRIYUR%20SRI%20BANASHANKARI%20TEMPLE%20TRUST&cu=INR';
+  let modalAmt = '501';
+
+  function updateModalPay(amt) {
+    modalAmt = amt || '501';
+    const fmt = Number(modalAmt).toLocaleString('en-IN');
+    const lang = getSiteLang();
+    if (modalPayBtn) {
+      modalPayBtn.href = baseHref + '&am=' + encodeURIComponent(modalAmt) + '&tn=' + encodeURIComponent('Temple Donation');
+      modalPayBtn.textContent = lang === 'en'
+        ? 'Pay ₹' + fmt + ' via UPI App ↗'
+        : 'UPI ಮೂಲಕ ₹' + fmt + ' ಪಾವತಿಸಿ ↗';
+    }
+  }
+
+  modalAmtBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      modalAmtBtns.forEach((b) => b.classList.remove('is-active', 'active'));
+      btn.classList.add('is-active', 'active');
+      updateModalPay(btn.getAttribute('data-modal-amount'));
+    });
+  });
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    try { sessionStorage.setItem('banashankariDonatePopupSeen', '1'); } catch (e) {}
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (laterBtn) laterBtn.addEventListener('click', closeModal);
+  if (goDonate) goDonate.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!modal.hidden && e.key === 'Escape') closeModal();
+  });
+
+  window.addEventListener('templeLanguageChange', () => updateModalPay(modalAmt));
+
+  let alreadySeen = false;
+  try { alreadySeen = sessionStorage.getItem('banashankariDonatePopupSeen') === '1'; } catch (e) {}
+  if (!alreadySeen) {
+    setTimeout(() => {
+      updateModalPay(modalAmt);
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }, 1200);
+  }
+})();
