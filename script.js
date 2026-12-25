@@ -13,6 +13,10 @@ if (toggle && nav) {
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
+function getSiteLang() {
+  return document.documentElement.lang === 'en' ? 'en' : 'kn';
+}
+
 // Brahmarathotsava 2027 countdown & automatic expiry after the festival ends
 (function initRathotsava2027() {
   const section = document.getElementById('rathotsava-2027');
@@ -33,17 +37,14 @@ if (year) year.textContent = new Date().getFullYear();
   const waShare = document.getElementById('rathotsavaWaShare');
   const waDonate = document.getElementById('rathotsavaWaDonate');
   const waConfirm = document.getElementById('donateWaConfirm');
-
-  function getLang() {
-    return document.documentElement.lang === 'en' ? 'en' : 'kn';
-  }
+  const floatingWa = document.getElementById('floatingWhatsapp');
 
   function pad(n) {
     return n < 10 ? '0' + n : String(n);
   }
 
   function updateWhatsAppLinks() {
-    const lang = getLang();
+    const lang = getSiteLang();
     const pageUrl = window.location.origin && window.location.origin !== 'null'
       ? window.location.origin + window.location.pathname + '#rathotsava-2027'
       : 'https://hiriyurubanashankaritemple.github.io/HiriyuruBanashankariTemple/#rathotsava-2027';
@@ -65,6 +66,12 @@ if (year) year.textContent = new Date().getFullYear();
         ? 'Namaskara, I have made a UPI donation to Hiriyuru Shri Banashankari Temple Trust. Sharing my payment screenshot for confirmation.'
         : 'ನಮಸ್ಕಾರ, ಹಿರಿಯೂರು ಶ್ರೀ ಬನಶಂಕರಿ ದೇವಸ್ಥಾನದ ಟ್ರಸ್ಟ್‌ಗೆ UPI ಮೂಲಕ ಕಾಣಿಕೆ ಸಲ್ಲಿಸಿದ್ದೇನೆ. ದೃಢೀಕರಣಕ್ಕಾಗಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಹಂಚಿಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ.';
       waConfirm.href = 'https://wa.me/917795181266?text=' + encodeURIComponent(confirmText);
+    }
+    if (floatingWa) {
+      const enquiryText = lang === 'en'
+        ? 'Namaskara, I have an enquiry about Hiriyuru Shri Banashankari Temple / Brahmarathotsava 2027.'
+        : 'ನಮಸ್ಕಾರ, ಹಿರಿಯೂರು ಶ್ರೀ ಬನಶಂಕರಿ ದೇವಸ್ಥಾನ / ಬ್ರಹ್ಮರಥೋತ್ಸವ 2027 ಕುರಿತು ಮಾಹಿತಿ ಬೇಕಾಗಿದೆ.';
+      floatingWa.href = 'https://wa.me/917795181266?text=' + encodeURIComponent(enquiryText);
     }
   }
 
@@ -91,7 +98,7 @@ if (year) year.textContent = new Date().getFullYear();
     }
 
     const diff = targetTime - now;
-    const lang = getLang();
+    const lang = getSiteLang();
 
     if (diff <= 0) {
       if (countdownEl) countdownEl.style.display = 'none';
@@ -131,19 +138,162 @@ if (year) year.textContent = new Date().getFullYear();
   });
 })();
 
-// Static UPI quick-amount selector (updates UPI deep link without requiring a backend)
-(function initStaticUpiAmounts() {
+// Static UPI quick-amount selector + custom amount + Copy UPI ID (100% static GitHub Pages friendly)
+(function initStaticUpiDonations() {
   const buttons = document.querySelectorAll('.donation-amount[data-amount]');
-  const upiLink = document.getElementById('upiPayLink');
-  if (!buttons.length || !upiLink) return;
+  const customInput = document.getElementById('customDonationAmount');
+  const upiPrimary = document.getElementById('upiPayPrimaryBtn');
+  const upiCardLink = document.getElementById('upiPayLink');
+  const copyBtn = document.getElementById('copyUpiBtn');
 
   const baseHref = 'upi://pay?pa=hiriyurtempl%40indianbk&pn=HIRIYUR%20SRI%20BANASHANKARI%20TEMPLE%20TRUST&cu=INR';
+  let selectedAmt = '';
+
+  function formatInr(val) {
+    const num = Number(val);
+    return Number.isFinite(num) && num > 0 ? num.toLocaleString('en-IN') : '';
+  }
+
+  function applyAmount(amt) {
+    selectedAmt = amt && Number(amt) > 0 ? String(Math.floor(Number(amt))) : '';
+    const href = selectedAmt
+      ? baseHref + '&am=' + encodeURIComponent(selectedAmt) + '&tn=' + encodeURIComponent('Temple Donation')
+      : baseHref;
+    const lang = getSiteLang();
+    const fmt = formatInr(selectedAmt);
+
+    if (upiPrimary) {
+      upiPrimary.href = href;
+      upiPrimary.textContent = fmt
+        ? (lang === 'en' ? 'Pay ₹' + fmt + ' via UPI App ↗' : 'UPI ಮೂಲಕ ₹' + fmt + ' ಪಾವತಿಸಿ ↗')
+        : (lang === 'en' ? 'Pay via UPI App ↗' : 'UPI ಮೂಲಕ ಪಾವತಿಸಿ ↗');
+    }
+    if (upiCardLink) {
+      upiCardLink.href = href;
+      upiCardLink.textContent = fmt
+        ? (lang === 'en' ? 'Pay ₹' + fmt + ' using UPI app ↗' : 'UPI ಆಪ್ ಮೂಲಕ ₹' + fmt + ' ಪಾವತಿಸಿ ↗')
+        : (lang === 'en' ? 'Pay using UPI app ↗' : 'UPI ಆಪ್ ಮೂಲಕ ಪಾವತಿಸಿ ↗');
+    }
+  }
+
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      buttons.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const amt = btn.getAttribute('data-amount');
-      upiLink.href = amt ? baseHref + '&am=' + encodeURIComponent(amt) : baseHref;
+      buttons.forEach((b) => {
+        b.classList.remove('is-active', 'active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('is-active', 'active');
+      btn.setAttribute('aria-pressed', 'true');
+      const amt = btn.getAttribute('data-amount') || '';
+      if (customInput) customInput.value = amt;
+      applyAmount(amt);
     });
   });
+
+  if (customInput) {
+    customInput.addEventListener('input', () => {
+      const val = customInput.value.trim();
+      buttons.forEach((b) => {
+        const match = b.getAttribute('data-amount') === val;
+        b.classList.toggle('is-active', match);
+        b.classList.toggle('active', match);
+        b.setAttribute('aria-pressed', String(match));
+      });
+      applyAmount(val);
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const upiId = 'hiriyurtempl@indianbk';
+      try {
+        await navigator.clipboard.writeText(upiId);
+      } catch (e) {
+        const tmp = document.createElement('input');
+        tmp.value = upiId;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+      }
+      const lang = getSiteLang();
+      copyBtn.classList.add('is-copied');
+      copyBtn.textContent = lang === 'en' ? 'Copied! ✓' : 'ಕಾಪಿ ಆಯಿತು ✓';
+      setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        copyBtn.textContent = getSiteLang() === 'en' ? 'Copy UPI ID' : 'UPI ID ಕಾಪಿ ಮಾಡಿ';
+      }, 2200);
+    });
+  }
+
+  window.addEventListener('templeLanguageChange', () => applyAmount(selectedAmt));
+})();
+
+// Full-screen Gallery Photo Lightbox with keyboard & touch-swipe support
+(function initGalleryLightbox() {
+  const lightbox = document.getElementById('photoLightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCaption = document.getElementById('lightboxCaption');
+  const closeBtn = document.getElementById('lightboxClose');
+  const prevBtn = document.getElementById('lightboxPrev');
+  const nextBtn = document.getElementById('lightboxNext');
+  const tiles = Array.from(document.querySelectorAll('.gallery-tile'));
+  if (!lightbox || !lbImg || !tiles.length) return;
+
+  let currentIndex = 0;
+  let touchStartX = 0;
+
+  function showAt(idx) {
+    currentIndex = (idx + tiles.length) % tiles.length;
+    const img = tiles[currentIndex].querySelector('img');
+    const cap = tiles[currentIndex].querySelector('figcaption');
+    if (img) {
+      lbImg.src = img.getAttribute('src') || '';
+      lbImg.alt = img.getAttribute('alt') || '';
+    }
+    if (lbCaption) {
+      lbCaption.textContent = cap ? cap.textContent.trim() : (img ? img.alt : '');
+    }
+  }
+
+  function openLightbox(idx) {
+    showAt(idx);
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  tiles.forEach((tile, idx) => {
+    tile.addEventListener('click', () => openLightbox(idx));
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+  if (prevBtn) prevBtn.addEventListener('click', () => showAt(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => showAt(currentIndex + 1));
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showAt(currentIndex - 1);
+    if (e.key === 'ArrowRight') showAt(currentIndex + 1);
+  });
+
+  lightbox.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  lightbox.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) > 45) {
+      showAt(dx > 0 ? currentIndex - 1 : currentIndex + 1);
+    }
+  }, { passive: true });
 })();
