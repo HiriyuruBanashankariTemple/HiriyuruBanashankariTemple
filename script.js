@@ -38,6 +38,7 @@ function getSiteLang() {
   const waDonate = document.getElementById('rathotsavaWaDonate');
   const waConfirm = document.getElementById('donateWaConfirm');
   const floatingWa = document.getElementById('floatingWhatsapp');
+  const kalyanaWa = document.getElementById('kalyanaWaBtn');
 
   function pad(n) {
     return n < 10 ? '0' + n : String(n);
@@ -72,6 +73,12 @@ function getSiteLang() {
         ? 'Namaskara, I have an enquiry about Hiriyuru Shri Banashankari Temple / Brahmarathotsava 2027.'
         : 'ನಮಸ್ಕಾರ, ಹಿರಿಯೂರು ಶ್ರೀ ಬನಶಂಕರಿ ದೇವಸ್ಥಾನ / ಬ್ರಹ್ಮರಥೋತ್ಸವ 2027 ಕುರಿತು ಮಾಹಿತಿ ಬೇಕಾಗಿದೆ.';
       floatingWa.href = 'https://wa.me/917795181266?text=' + encodeURIComponent(enquiryText);
+    }
+    if (kalyanaWa) {
+      const kmText = lang === 'en'
+        ? 'Namaskara, I would like to enquire about Kalyana Mantapa availability and booking details at Hiriyuru Shri Banashankari Temple.'
+        : 'ನಮಸ್ಕಾರ, ಹಿರಿಯೂರು ಶ್ರೀ ಬನಶಂಕರಿ ದೇವಸ್ಥಾನದ ಕಲ್ಯಾಣ ಮಂಟಪದ ಲಭ್ಯತೆ ಮತ್ತು ಬುಕಿಂಗ್ ವಿವರಗಳ ಕುರಿತು ತಿಳಿಯಲು ಇಚ್ಛಿಸುತ್ತೇನೆ.';
+      kalyanaWa.href = 'https://wa.me/917795181266?text=' + encodeURIComponent(kmText);
     }
   }
 

@@ -1505,3 +1505,132 @@
   .donate-modal-amounts { justify-content: center; }
   .donate-modal-secondary { justify-content: center; }
 }
+
+
+/* === 2027 Poornima List, Kalyana Mantapa & Full Trustees === */
+.poornima-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.poornima-item {
+  background: #fffefa;
+  border: 1px solid var(--line, #ead9b3);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: 0 8px 22px rgba(75, 43, 25, .05);
+}
+.poornima-item.is-featured {
+  background: linear-gradient(180deg, #fffaf0 0%, #fff1d0 100%);
+  border: 2px solid var(--gold, #d6a544);
+  box-shadow: 0 12px 28px rgba(121, 43, 32, .12);
+}
+.poornima-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.poornima-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--maroon, #792b20);
+  color: #fff6dc;
+  font-size: .78rem;
+  font-weight: 800;
+}
+.poornima-day {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--maroon, #792b20);
+  background: #fff4d6;
+  border: 1px solid var(--line, #ead9b3);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.poornima-item h3 {
+  color: var(--maroon, #792b20);
+  font-size: 1.06rem;
+  margin: 0 0 6px;
+}
+.poornima-item p {
+  color: var(--muted, #69594a);
+  font-size: .9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+.poornima-note {
+  max-width: 900px;
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: .86rem;
+  color: var(--muted, #776958);
+}
+
+.kalyana-card {
+  max-width: 920px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #fffefa 0%, #fff7e6 100%);
+  border: 1.5px solid var(--gold, #d6a544);
+  border-radius: 24px;
+  padding: clamp(22px, 3vw, 36px);
+  box-shadow: 0 12px 32px rgba(75, 43, 25, .07);
+}
+.kalyana-info h3 {
+  color: var(--maroon, #792b20);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  margin: 10px 0 12px;
+}
+.kalyana-info p {
+  color: var(--muted, #69594a);
+  line-height: 1.65;
+  margin: 0 0 18px;
+}
+
+.committee-subheading {
+  text-align: center;
+  color: var(--maroon, #792b20);
+  font-size: 1.12rem;
+  margin: 26px 0 14px;
+}
+.trustees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  max-width: 1060px;
+  margin: 0 auto;
+}
+.trustee-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fffefa;
+  border: 1px solid var(--line, #ead9b3);
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: 0 6px 16px rgba(75, 43, 25, .04);
+}
+.trustee-pill span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff3d1;
+  border: 1px solid var(--gold, #d6a544);
+  color: var(--maroon, #792b20);
+  font-size: .78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.trustee-pill strong {
+  color: var(--ink, #382a24);
+  font-size: .96rem;
+}
